@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Food Adventures – Speaking Exam (Units 3 & 4)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Fredoka', 'sans-serif'],
+                        body: ['Nunito', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            orange: '#FF8C42',
+                            yellow: '#FFD166',
+                            green: '#06D6A0',
+                            blue: '#118AB2',
+                            navy: '#073B4C',
+                            pink: '#EF476F',
+                            cream: '#FFF9F0'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #FFF9F0;
+            background-image: radial-gradient(#FFE5B4 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+            color: #073B4C;
+            -webkit-tap-highlight-color: transparent;
+        }
+        h1, h2, h3, h4, .font-display { font-family: 'Fredoka', sans-serif; }
+        .btn-chunky {
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+            touch-action: manipulation;
+        }
+        .btn-chunky:active:not(:disabled) { transform: translateY(3px); }
+        .btn-shadow-orange { box-shadow: 0 5px 0 #C85A17; }
+        .btn-shadow-orange:active:not(:disabled) { box-shadow: 0 2px 0 #C85A17; }
+        .btn-shadow-green { box-shadow: 0 5px 0 #04966F; }
+        .btn-shadow-green:active:not(:disabled) { box-shadow: 0 2px 0 #04966F; }
+        .btn-shadow-blue { box-shadow: 0 5px 0 #0B5E7A; }
+        .btn-shadow-blue:active:not(:disabled) { box-shadow: 0 2px 0 #0B5E7A; }
+        .btn-shadow-pink { box-shadow: 0 5px 0 #B8254A; }
+        .btn-shadow-pink:active:not(:disabled) { box-shadow: 0 2px 0 #B8254A; }
+        .btn-shadow-navy { box-shadow: 0 5px 0 #04212B; }
+        .btn-shadow-navy:active:not(:disabled) { box-shadow: 0 2px 0 #04212B; }
+
+        @keyframes rec-pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(1.15); }
+        }
+        .rec-dot { animation: rec-pulse 1s infinite ease-in-out; }
+        .mirror-video { transform: scaleX(-1); }
+        .view-section { animation: fadeIn 0.25s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b-4 border-brand-yellow shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-brand-orange flex items-center justify-center text-2xl shadow-md">🍱</div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold text-brand-navy leading-tight">FOOD ADVENTURES</h1>
+                    <p class="text-xs font-bold text-brand-orange uppercase tracking-wider">Speaking Exam • Units 3 &amp; 4</p>
+                </div>
+            </div>
+            <!-- Progress Indicator -->
+            <div id="progress-bar" class="hidden flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-display font-bold">
+                <span id="step-1" class="px-3 py-1 rounded-full bg-brand-yellow text-brand-navy">1. Set 1</span>
+                <span class="text-gray-300">➔</span>
+                <span id="step-2" class="px-3 py-1 rounded-full bg-gray-100 text-gray-400">2. Set 2</span>
+                <span class="text-gray-300">➔</span>
+                <span id="step-3" class="px-3 py-1 rounded-full bg-gray-100 text-gray-400">3. Score</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Toast Notification -->
+    <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden max-w-md w-[92%] px-5 py-3 rounded-2xl font-bold text-white shadow-xl text-center text-sm sm:text-base"></div>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- ========================================================== -->
+        <!-- VIEW 1: STUDENT INFORMATION & START                        -->
+        <!-- ========================================================== -->
+        <section id="view-start" class="view-section max-w-xl mx-auto space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border-4 border-brand-orange shadow-lg text-center space-y-5">
+                <div class="flex justify-center gap-3 text-5xl">
+                    <span>🍎</span><span>🤖</span><span>🧃</span>
+                </div>
+                <div>
+                    <h2 class="text-3xl font-bold text-brand-navy">Speaking Exam!</h2>
+                    <p class="text-base font-bold text-gray-600 mt-1">
+                        Enter your name and class number to meet your AI food friend!
+                    </p>
+                </div>
+
+                <div class="space-y-4 text-left">
+                    <div>
+                        <label class="block text-sm font-bold text-brand-navy mb-1">Student Name</label>
+                        <input id="input-name" type="text" placeholder="e.g., Amy Lin" class="w-full px-4 py-3.5 rounded-2xl border-3 border-amber-300 bg-brand-cream font-bold text-lg text-brand-navy focus:outline-none focus:border-brand-orange">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-brand-navy mb-1">Class Number</label>
+                        <input id="input-class" type="text" placeholder="e.g., 402-12" class="w-full px-4 py-3.5 rounded-2xl border-3 border-amber-300 bg-brand-cream font-bold text-lg text-brand-navy focus:outline-none focus:border-brand-orange">
+                    </div>
+                </div>
+
+                <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4 text-left text-sm font-bold text-sky-900 space-y-1">
+                    <p>📌 <strong>Instructions:</strong></p>
+                    <p>1. Listen carefully to the AI character.</p>
+                    <p>2. Speak loudly and clearly into the microphone.</p>
+                    <p>3. Save your videos and score report when you finish!</p>
+                </div>
+
+                <button onclick="startExam()" class="btn-chunky w-full py-4 rounded-2xl bg-brand-green text-white font-display font-bold text-2xl btn-shadow-green">
+                    START EXAM 🚀
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- VIEW 2: SPEAKING SET (REUSED FOR SET 1 & SET 2)            -->
+        <!-- ========================================================== -->
+        <section id="view-set" class="view-section hidden space-y-6">
+            <!-- Banner -->
+            <div class="bg-white rounded-3xl p-5 border-4 border-brand-blue shadow-md flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <span id="set-badge" class="inline-block px-3 py-1 rounded-full bg-brand-blue text-white font-display font-bold text-xs uppercase">SET 1 • UNIT 3</span>
+                    <h2 id="set-title" class="text-2xl sm:text-3xl font-bold text-brand-navy mt-1">Answer the Question</h2>
+                    <p id="set-instruction" class="text-sm sm:text-base font-bold text-gray-600">Listen carefully and answer the AI character!</p>
+                </div>
+                <div class="text-right bg-amber-50 px-4 py-2 rounded-2xl border-2 border-amber-200">
+                    <p class="text-xs font-bold uppercase text-brand-orange">Situation</p>
+                    <p id="set-situation" class="font-display font-bold text-lg text-brand-navy">🍎 Fruit Market</p>
+                </div>
+            </div>
+
+            <!-- AI Character + Single Random Item Card -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Left: AI Character & Prompt -->
+                <div class="bg-gradient-to-br from-sky-50 to-indigo-50 rounded-3xl p-5 border-4 border-sky-300 shadow-sm flex flex-col justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                        <div id="ai-avatar" class="w-20 h-20 rounded-3xl bg-white border-2 border-sky-200 flex items-center justify-center text-5xl shadow-sm shrink-0">🧑‍🍳</div>
+                        <div>
+                            <p class="text-xs font-bold uppercase text-sky-700">AI Character</p>
+                            <h3 id="ai-role" class="text-2xl font-bold text-brand-navy">Shopkeeper</h3>
+                        </div>
+                    </div>
+
+                    <div id="ai-speech-box" class="bg-white rounded-2xl p-4 border-2 border-sky-200 shadow-sm space-y-2">
+                        <p id="ai-prompt-label" class="text-xs font-bold uppercase text-brand-orange">AI Says:</p>
+                        <p id="ai-prompt-text" class="text-lg sm:text-xl font-display font-bold text-brand-navy">🎧 Tap "Listen to AI"</p>
+                        <div id="student-turn-banner" class="hidden rounded-2xl bg-brand-orange text-white p-3.5 text-center shadow-md border-2 border-orange-600 animate-pulse">
+                            <p class="text-xs font-bold uppercase tracking-wider text-amber-100">🎤 Your Turn to Speak!</p>
+                            <p id="student-turn-instruction" class="text-base sm:text-lg font-display font-bold mt-0.5">Look at the picture and answer aloud!</p>
+                        </div>
+                        <p id="ai-reveal-answer" class="hidden text-base sm:text-lg font-display font-bold text-emerald-700 bg-emerald-50 p-3 rounded-xl border border-emerald-200"></p>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="speakCurrentPrompt()" class="btn-chunky flex-1 py-3 px-4 rounded-xl bg-brand-blue text-white font-display font-bold text-base btn-shadow-blue flex items-center justify-center gap-2">
+                            🔊 Listen to AI
+                        </button>
+                        <button id="btn-next-q" onclick="nextQuestion()" class="btn-chunky py-3 px-4 rounded-xl bg-brand-yellow text-brand-navy font-display font-bold text-base border-2 border-amber-400">
+                            Skip / Next Q (0 pts) ➔
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right: Single Food/Drink Picture -->
+                <div class="bg-white rounded-3xl p-5 border-4 border-brand-orange shadow-sm flex flex-col items-center justify-center text-center gap-3">
+                    <span id="item-distance-badge" class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-bold text-xs uppercase">NEAR (these)</span>
+                    <div id="item-emoji" class="text-8xl sm:text-9xl select-none leading-none py-2">🍊</div>
+                    <h3 id="item-name" class="hidden text-2xl sm:text-3xl font-display font-bold text-brand-navy capitalize">Oranges</h3>
+                    <p id="student-hint" class="hidden text-sm sm:text-base font-bold text-emerald-700 bg-emerald-50 px-4 py-2 rounded-xl border border-emerald-200">
+                        Say: "They're oranges."
+                    </p>
+                </div>
+            </div>
+
+            <!-- Set 2 AI Reply Buttons (Only visible in Set 2) -->
+            <div id="set2-ai-reply-panel" class="hidden bg-rose-50 rounded-3xl p-5 border-4 border-rose-200 space-y-3">
+                <p class="font-display font-bold text-rose-900 text-lg">After you ask your question, tap to hear the AI reply:</p>
+                <div id="set2-reply-buttons" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <!-- Video Recording Box -->
+            <div class="bg-white rounded-3xl p-5 border-4 border-brand-pink shadow-md space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-xl font-bold text-brand-navy flex items-center gap-2">
+                        <span>🎥</span> Record Your Speaking Answer
+                    </h3>
+                    <span id="rec-status-pill" class="px-3 py-1 rounded-full bg-gray-100 text-gray-600 font-bold text-xs">Not recorded yet</span>
+                </div>
+
+                <div id="cam-error" class="hidden bg-rose-50 border-2 border-rose-400 text-rose-900 rounded-2xl p-3 font-bold text-sm"></div>
+
+                <!-- Viewport -->
+                <div class="bg-brand-navy rounded-2xl overflow-hidden relative aspect-video max-h-[45vh] w-full flex items-center justify-center">
+                    <div id="cam-placeholder" class="text-center text-white/80 p-4 space-y-2">
+                        <div class="text-5xl">📷</div>
+                        <p class="font-display font-bold text-lg">Tap "Start Recording" to turn on camera &amp; mic</p>
+                    </div>
+                    <video id="live-video" class="hidden w-full h-full object-cover mirror-video" autoplay playsinline muted></video>
+                    <video id="playback-video" class="hidden w-full h-full object-contain bg-black" controls playsinline></video>
+                    <div id="rec-badge" class="hidden absolute top-3 left-3 bg-red-600 text-white px-3 py-1 rounded-full font-display font-bold text-sm flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-white rec-dot"></span>
+                        <span>REC</span> <span id="rec-timer" class="font-mono">00:00</span>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+                    <button id="btn-start-rec" onclick="startRecording()" class="btn-chunky py-3 px-2 rounded-xl bg-brand-pink text-white font-display font-bold text-sm btn-shadow-pink">🔴 Start Recording</button>
+                    <button id="btn-stop-rec" onclick="stopRecording()" disabled class="btn-chunky py-3 px-2 rounded-xl bg-brand-navy text-white font-display font-bold text-sm btn-shadow-navy disabled:opacity-40">⏹️ Stop Recording</button>
+                    <button id="btn-preview-rec" onclick="previewRecording()" disabled class="btn-chunky py-3 px-2 rounded-xl bg-brand-blue text-white font-display font-bold text-sm btn-shadow-blue disabled:opacity-40">▶️ Preview</button>
+                    <button id="btn-replay-rec" onclick="replayRecording()" disabled class="btn-chunky py-3 px-2 rounded-xl bg-indigo-500 text-white font-display font-bold text-sm shadow-[0_5px_0_#3730A3] disabled:opacity-40">↺ Replay</button>
+                    <button id="btn-rerecord" onclick="recordAgain()" disabled class="btn-chunky py-3 px-2 rounded-xl bg-brand-orange text-white font-display font-bold text-sm btn-shadow-orange disabled:opacity-40">🔄 Record Again</button>
+                    <button id="btn-save-rec" onclick="downloadSetVideo(currentSet)" disabled class="btn-chunky py-3 px-2 rounded-xl bg-brand-green text-white font-display font-bold text-sm btn-shadow-green disabled:opacity-40">💾 Save Video</button>
+                </div>
+            </div>
+
+            <!-- Teacher Scoring (Base 70 + 10 + 10 + 10 = 100) -->
+            <div class="bg-amber-50 rounded-3xl p-5 border-4 border-brand-yellow shadow-sm space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-xl font-bold text-brand-navy">🧑‍🏫 Teacher Scoring (Base Score: 70)</h3>
+                        <p class="text-xs sm:text-sm font-bold text-gray-600">Select points for actual speaking performance:</p>
+                    </div>
+                    <div class="bg-white px-4 py-2 rounded-2xl border-2 border-brand-orange text-center">
+                        <span class="text-xs font-bold uppercase text-gray-500 block">Set Score</span>
+                        <span id="current-set-score" class="text-3xl font-display font-bold text-brand-orange">70</span>
+                        <span class="text-sm font-bold text-gray-400">/100</span>
+                    </div>
+                </div>
+
+                <div id="set-rubric-rows" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+
+            <!-- Proceed Button -->
+            <div class="flex justify-end">
+                <button id="btn-proceed" onclick="proceedFromSet()" class="btn-chunky w-full sm:w-auto px-8 py-4 rounded-2xl bg-brand-green text-white font-display font-bold text-xl btn-shadow-green">
+                    Go to Set 2 ➔
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- VIEW 3: FINAL SCORE SCREEN & OFFLINE DOWNLOADS             -->
+        <!-- ========================================================== -->
+        <section id="view-score" class="view-section hidden space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border-4 border-brand-green shadow-lg text-center space-y-5">
+                <div class="text-6xl">🎉</div>
+                <div>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-brand-navy">Great Job, <span id="final-name" class="text-brand-orange">Student</span>!</h2>
+                    <p class="text-lg font-bold text-gray-600">Class Number: <span id="final-class" class="text-brand-navy">---</span></p>
+                </div>
+
+                <!-- Overall Average Score -->
+                <div class="bg-gradient-to-r from-brand-yellow/40 to-amber-100 rounded-3xl p-6 border-4 border-brand-yellow max-w-md mx-auto">
+                    <p class="text-sm font-bold uppercase text-brand-orange">Overall Average Score</p>
+                    <div class="text-6xl font-display font-bold text-brand-navy my-1">
+                        <span id="final-avg">70</span><span class="text-2xl text-gray-500"> / 100</span>
+                    </div>
+                    <p id="final-feedback" class="text-lg font-bold text-emerald-800">Keep practicing. You can do it!</p>
+                </div>
+
+                <!-- Set 1 & Set 2 Breakdown -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-left">
+                    <div id="summary-set1" class="bg-emerald-50 rounded-2xl p-5 border-2 border-emerald-200 space-y-1 font-bold text-emerald-950"></div>
+                    <div id="summary-set2" class="bg-sky-50 rounded-2xl p-5 border-2 border-sky-200 space-y-1 font-bold text-sky-950"></div>
+                </div>
+
+                <!-- Offline Downloads -->
+                <div class="bg-brand-cream rounded-3xl p-5 border-2 border-brand-navy/10 space-y-4">
+                    <h3 class="font-display font-bold text-xl text-brand-navy">💾 Save Your Files Offline</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <button onclick="downloadSetVideo(1)" class="btn-chunky py-3.5 px-4 rounded-2xl bg-brand-blue text-white font-display font-bold btn-shadow-blue">
+                            1. Download Set 1 Video
+                        </button>
+                        <button onclick="downloadSetVideo(2)" class="btn-chunky py-3.5 px-4 rounded-2xl bg-brand-pink text-white font-display font-bold btn-shadow-pink">
+                            2. Download Set 2 Video
+                        </button>
+                        <button onclick="downloadScoreReport()" class="btn-chunky py-3.5 px-4 rounded-2xl bg-brand-orange text-white font-display font-bold btn-shadow-orange">
+                            3. Download Score Report
+                        </button>
+                    </div>
+                    <p class="text-xs sm:text-sm font-bold text-gray-600">
+                        📱 <strong>iPad Safari:</strong> Tap "Download" when prompted, then check the blue arrow <strong>(↓)</strong> or your <strong>Files app → Downloads</strong> folder.
+                    </p>
+                </div>
+
+                <button onclick="resetActivity()" class="btn-chunky px-8 py-3.5 rounded-2xl bg-brand-navy text-white font-display font-bold text-lg btn-shadow-navy">
+                    ↺ Reset Activity (Next Student)
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-4 text-xs font-bold text-brand-navy/50">
+        Food Adventures Speaking Exam • Offline-ready for iPad Safari &amp; Desktop
+    </footer>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        /* ---------------- DATA ---------------- */
+        const AI_CHARACTERS = [
+            { role: 'Shopkeeper', emoji: '🧑‍💼' },
+            { role: 'Fruit Vendor', emoji: '👨‍🌾' },
+            { role: 'Customer', emoji: '🧑‍🎤' }
+        ];
+
+        const SITUATIONS = [
+            { name: 'Fruit Market', emoji: '🍎' },
+            { name: 'Supermarket', emoji: '🛒' },
+            { name: 'Food Stall', emoji: '🌭' },
+            { name: 'Restaurant', emoji: '🍽️' },
+            { name: 'Juice Shop', emoji: '🧃' }
+        ];
+
+        const UNIT3_ITEMS = [
+            { name: 'apples', emoji: '🍎', plural: true },
+            { name: 'oranges', emoji: '🍊', plural: true },
+            { name: 'watermelons', emoji: '🍉', plural: true },
+            { name: 'bananas', emoji: '🍌', plural: true },
+            { name: 'sandwiches', emoji: '🥪', plural: true },
+            { name: 'hamburgers', emoji: '🍔', plural: true },
+            { name: 'hotdogs', emoji: '🌭', plural: true },
+            { name: 'pizza', emoji: '🍕', plural: false },
+            { name: 'rice', emoji: '🍚', plural: false },
+            { name: 'cake', emoji: '🎂', plural: false },
+            { name: 'ice cream', emoji: '🍦', plural: false }
+        ];
+
+        const UNIT4_ITEMS = [
+            ...UNIT3_ITEMS,
+            { name: 'water', emoji: '💧', isDrink: true },
+            { name: 'tea', emoji: '🧋', isDrink: true },
+            { name: 'milk', emoji: '🥛', isDrink: true },
+            { name: 'juice', emoji: '🧃', isDrink: true }
+        ];
+
+        const SCORE_OPTIONS = [0, 4, 7, 10];
+        const CRITERIA = [
+            { key: 'volume', label: 'Volume (+10)' },
+            { key: 'accuracy', label: 'Accuracy (+10)' },
+            { key: 'fluency', label: 'Fluency (+10)' }
+        ];
+
+        /* ---------------- STATE ---------------- */
+        let studentName = '';
+        let classNumber = '';
+        let currentSet = 1; // 1 or 2
+        let currentQuestionIdx = 0;
+
+        let examData = {};
+        let scores = {
+            1: { volume: 0, accuracy: 0, fluency: 0 },
+            2: { volume: 0, accuracy: 0, fluency: 0 }
+        };
+
+        // Video recording state per set
+        let mediaStream = null;
+        let mediaRecorder = null;
+        let recordedChunks = [];
+        let recordings = { 1: null, 2: null }; // { blob, url, ext }
+        let recTimer = null;
+        let recSec = 0;
+
+        // DOM references for video recording
+        const liveVid = document.getElementById('live-video');
+        const playVid = document.getElementById('playback-video');
+        const camPh = document.getElementById('cam-placeholder');
+        const recBadge = document.getElementById('rec-badge');
+        const recTimerEl = document.getElementById('rec-timer');
+        const camErr = document.getElementById('cam-error');
+
+        function stopCamera() {
+            if (mediaStream) {
+                mediaStream.getTracks().forEach(track => track.stop());
+                mediaStream = null;
+            }
+        }
+
+        function speakCurrentPrompt() {
+            const p = examData[currentSet]?.prompts[currentQuestionIdx];
+            if (!p) return;
+            speakText(p.text);
+        }
+
+        function nextQuestion() {
+            const d = examData[currentSet];
+            const p = d.prompts[currentQuestionIdx];
+            // Automatically give 0 bonus points (keeping Base Score 70) when skipped
+            scores[currentSet] = { volume: 0, accuracy: 0, fluency: 0 };
+            renderSetRubric();
+
+            const revealEl = document.getElementById('ai-reveal-answer');
+            const revealMsg = currentSet === 1
+                ? p.hint.replace('Say: ', 'Answer: ')
+                : p.text.replace('Ask the AI: ', 'Ask: ');
+            revealEl.textContent = `💡 ${revealMsg} (0 bonus pts)`;
+            revealEl.classList.remove('hidden');
+            speakText(revealMsg);
+
+            setTimeout(() => {
+                if (currentQuestionIdx < d.prompts.length - 1) {
+                    currentQuestionIdx++;
+                    updatePromptUI();
+                } else {
+                    showToast(`All questions in Set ${currentSet} done!`, 'info');
+                }
+            }, 2200);
+        }
+
+        function renderSetRubric() {
+            const container = document.getElementById('set-rubric-rows');
+            if (!container) return;
+
+            container.innerHTML = CRITERIA.map(c => {
+                const currentVal = scores[currentSet][c.key];
+                const buttons = SCORE_OPTIONS.map(opt => {
+                    const active = currentVal === opt;
+                    return `<button onclick="setRubricScore('${c.key}', ${opt})" class="btn-chunky flex-1 py-2.5 rounded-xl font-display font-bold text-sm sm:text-base border-2 ${active ? 'bg-brand-orange text-white border-orange-700' : 'bg-white text-brand-navy border-amber-200'}">+${opt}</button>`;
+                }).join('');
+
+                return `
+                    <div class="bg-white rounded-2xl p-4 border-2 border-amber-200 space-y-2.5">
+                        <p class="font-bold text-brand-navy text-sm sm:text-base">${c.label}</p>
+                        <div class="flex gap-1.5">${buttons}</div>
+                    </div>
+                `;
+            }).join('');
+
+            const total = 70 + scores[currentSet].volume + scores[currentSet].accuracy + scores[currentSet].fluency;
+            document.getElementById('current-set-score').textContent = total;
+        }
+
+        function setRubricScore(key, value) {
+            scores[currentSet][key] = value;
+            renderSetRubric();
+        }
+
+        /* ---------------- HELPERS ---------------- */
+        function pickRandom(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+        function showToast(msg, type = 'info') {
+            const box = document.getElementById('toast-box');
+            box.textContent = msg;
+            box.className = 'fixed bottom-5 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] px-5 py-3 rounded-2xl font-bold text-white shadow-xl text-center text-sm sm:text-base ';
+            box.classList.add(type === 'success' ? 'bg-emerald-600' : type === 'error' ? 'bg-rose-600' : 'bg-brand-navy');
+            box.classList.remove('hidden');
+            clearTimeout(window._tt);
+            window._tt = setTimeout(() => box.classList.add('hidden'), 3000);
+        }
+
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(text);
+                utter.lang = 'en-US';
+                utter.rate = 0.85;
+                window.speechSynthesis.speak(utter);
+            } else {
+                showToast('Text-to-speech is not supported on this browser.', 'error');
+            }
+        }
+
+        function setView(id) {
+            document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateProgress() {
+            const bar = document.getElementById('progress-bar');
+            bar.classList.remove('hidden');
+            const s1 = document.getElementById('step-1');
+            const s2 = document.getElementById('step-2');
+            const s3 = document.getElementById('step-3');
+            [s1, s2, s3].forEach(el => el.className = 'px-3 py-1 rounded-full bg-gray-100 text-gray-400');
+            if (currentSet === 1 && !document.getElementById('view-score').classList.contains('hidden') === false) {
+                s1.className = 'px-3 py-1 rounded-full bg-brand-yellow text-brand-navy';
+            }
+            if (!document.getElementById('view-score').classList.contains('hidden')) {
+                s3.className = 'px-3 py-1 rounded-full bg-brand-green text-white';
+            } else if (currentSet === 1) {
+                s1.className = 'px-3 py-1 rounded-full bg-brand-yellow text-brand-navy';
+            } else {
+                s2.className = 'px-3 py-1 rounded-full bg-brand-blue text-white';
+            }
+        }
+
+        /* ---------------- START EXAM & RANDOMIZE ---------------- */
+        function startExam() {
+            const nameVal = document.getElementById('input-name').value.trim();
+            const classVal = document.getElementById('input-class').value.trim();
+            if (!nameVal) { showToast('Please enter your Student Name!', 'error'); return; }
+            if (!classVal) { showToast('Please enter your Class Number!', 'error'); return; }
+
+            studentName = nameVal;
+            classNumber = classVal;
+
+            // Randomize situations & items (avoid repeats)
+            const sit1 = pickRandom(SITUATIONS);
+            const sit2Pool = SITUATIONS.filter(s => s.name !== sit1.name);
+            const sit2 = pickRandom(sit2Pool);
+
+            const u3Item = pickRandom(UNIT3_ITEMS);
+            const u4Pool = UNIT4_ITEMS.filter(i => i.name !== u3Item.name);
+            const u4Item = pickRandom(u4Pool);
+
+            const ai1 = pickRandom(AI_CHARACTERS);
+            const ai2 = pickRandom(AI_CHARACTERS);
+
+            const isNear1 = Math.random() > 0.5;
+            const isNear2 = Math.random() > 0.5;
+
+            const aiLikes = Math.random() > 0.5;
+            const aiWants = Math.random() > 0.5;
+
+            examData = {
+                1: {
+                    ai: ai1,
+                    situation: sit1,
+                    item: u3Item,
+                    distance: isNear1 ? 'these' : 'those',
+                    prompts: [
+                        {
+                            text: u3Item.plural ? `What are ${isNear1 ? 'these' : 'those'}?` : `What is ${isNear1 ? 'this' : 'that'}?`,
+                            hint: u3Item.plural ? `Say: "They're ${u3Item.name}."` : `Say: "It's ${u3Item.name}."`
+                        },
+                        {
+                            text: `Do you like ${u3Item.name}?`,
+                            hint: `Say: "Yes, I do." or "No, I don't."`
+                        },
+                        {
+                            text: `What do you like?`,
+                            hint: `Say: "I like ${u3Item.name}."`
+                        }
+                    ]
+                },
+                2: {
+                    ai: ai2,
+                    situation: sit2,
+                    item: u4Item,
+                    distance: isNear2 ? 'these' : 'those',
+                    prompts: [
+                        {
+                            text: `Ask the AI: "Do you want some ${u4Item.name}?"`,
+                            hint: `Tap a reply button below to hear the AI!`
+                        },
+                        {
+                            text: `Ask the AI: "What do you want?"`,
+                            hint: `Tap a reply button below to hear the AI!`
+                        }
+                    ],
+                    replies: [
+                        { label: `Reply to "Do you want some ${u4Item.name}?"`, text: aiWants ? 'Yes, I do!' : "No, I don't." },
+                        { label: `Reply to "Do you like ${u4Item.name}?"`, text: aiLikes ? 'Yes, I do!' : "No, I don't." },
+                        { label: `Reply to "What do you want?"`, text: `I want some ${u4Item.name}.` }
+                    ]
+                }
+            };
+
+            currentSet = 1;
+            loadSet(1);
+        }
+
+        function loadSet(setNum) {
+            currentSet = setNum;
+            currentQuestionIdx = 0;
+            const d = examData[setNum];
+
+            document.getElementById('set-badge').textContent = setNum === 1 ? 'SET 1 • UNIT 3: FOOD & FRUITS' : 'SET 2 • UNIT 4: FOOD & DRINKS';
+            document.getElementById('set-title').textContent = setNum === 1 ? 'Answer the AI Character' : 'Ask the AI Character';
+            document.getElementById('set-instruction').textContent = setNum === 1
+                ? 'Listen carefully and answer the question!'
+                : 'Now YOU ask the AI character a question!';
+            document.getElementById('set-situation').textContent = `${d.situation.emoji} ${d.situation.name}`;
+            document.getElementById('ai-avatar').textContent = d.ai.emoji;
+            document.getElementById('ai-role').textContent = d.ai.role;
+
+            document.getElementById('item-emoji').textContent = d.item.emoji;
+            document.getElementById('item-name').textContent = d.item.name;
+            document.getElementById('item-distance-badge').textContent = d.distance === 'these' ? 'NEAR (this / these)' : 'FAR (that / those)';
+
+            // Set 2 reply panel
+            const replyPanel = document.getElementById('set2-ai-reply-panel');
+            if (setNum === 2) {
+                replyPanel.classList.remove('hidden');
+                document.getElementById('set2-reply-buttons').innerHTML = d.replies.map(r =>
+                    `<button onclick="aiReply('${r.text.replace(/'/g, "\\'")}')" class="btn-chunky px-4 py-2.5 rounded-xl bg-white border-2 border-rose-300 font-bold text-sm text-rose-900">
+                        ${r.label}
+                    </button>`
+                ).join('');
+            } else {
+                replyPanel.classList.add('hidden');
+            }
+
+            // Proceed button text
+            document.getElementById('btn-proceed').textContent = setNum === 1 ? 'Go to Set 2 ➔' : 'See Final Score 🏆';
+
+            updatePromptUI();
+            renderSetRubric();
+            resetVideoUIForCurrentSet();
+            setView('view-set');
+            updateProgress();
+        }
+
+        function updatePromptUI() {
+            const p = examData[currentSet].prompts[currentQuestionIdx];
+            const labelEl = document.getElementById('ai-prompt-label');
+            const textEl = document.getElementById('ai-prompt-text');
+            const turnBanner = document.getElementById('student-turn-banner');
+            const turnInstr = document.getElementById('student-turn-instruction');
+            const revealEl = document.getElementById('ai-reveal-answer');
+            const hintEl = document.getElementById('student-hint');
+            const nameEl = document.getElementById('item-name');
+
+            revealEl.classList.add('hidden');
+            revealEl.textContent = '';
+            hintEl.classList.add('hidden');
+            nameEl.classList.add('hidden');
+
+            if (currentSet === 1) {
+                // Show the AI's question, hide the student's expected answer, emphasize Student's Turn
+                labelEl.textContent = `🤖 AI Character Asks (Q${currentQuestionIdx + 1}):`;
+                textEl.textContent = `"${p.text}"`;
+                textEl.className = 'text-xl sm:text-2xl font-display font-bold text-brand-navy';
+                turnInstr.textContent = 'Look at the picture and say your answer!';
+                turnBanner.classList.remove('hidden');
+            } else {
+                // Set 2: Student asks the question (hide the question text), emphasize Student's Turn
+                labelEl.textContent = `🤖 AI Character is Listening (${currentQuestionIdx + 1}):`;
+                textEl.textContent = 'Ask me a question about the picture!';
+                textEl.className = 'text-lg sm:text-xl font-display font-bold text-sky-800';
+                turnInstr.textContent = 'Look at the picture and ask the AI a question!';
+                turnBanner.classList.remove('hidden');
+            }
+        }
+
+        function resetVideoUIForCurrentSet() {
+            clearInterval(recTimer);
+            recBadge.classList.add('hidden');
+            camErr.classList.add('hidden');
+            stopCamera();
+            liveVid.classList.add('hidden');
+
+            const rec = recordings[currentSet];
+            if (rec) {
+                camPh.classList.add('hidden');
+                playVid.src = rec.url;
+                playVid.classList.remove('hidden');
+                document.getElementById('rec-status-pill').textContent = '✅ Recorded & ready!';
+                document.getElementById('rec-status-pill').className = 'px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs';
+                document.getElementById('btn-preview-rec').disabled = false;
+                document.getElementById('btn-replay-rec').disabled = false;
+                document.getElementById('btn-rerecord').disabled = false;
+                document.getElementById('btn-save-rec').disabled = false;
+            } else {
+                playVid.classList.add('hidden');
+                camPh.classList.remove('hidden');
+                document.getElementById('rec-status-pill').textContent = 'Not recorded yet';
+                document.getElementById('rec-status-pill').className = 'px-3 py-1 rounded-full bg-gray-100 text-gray-600 font-bold text-xs';
+                document.getElementById('btn-preview-rec').disabled = true;
+                document.getElementById('btn-replay-rec').disabled = true;
+                document.getElementById('btn-rerecord').disabled = true;
+                document.getElementById('btn-save-rec').disabled = true;
+            }
+            document.getElementById('btn-start-rec').disabled = false;
+            document.getElementById('btn-stop-rec').disabled = true;
+        }
+
+        function aiReply(replyText) {
+            document.getElementById('ai-prompt-label').textContent = '🤖 AI Character Replies:';
+            const textEl = document.getElementById('ai-prompt-text');
+            textEl.textContent = `"${replyText}"`;
+            textEl.className = 'text-xl sm:text-2xl font-display font-bold text-emerald-700';
+            document.getElementById('student-turn-banner').classList.add('hidden');
+            speakText(replyText);
+        }
+
+        function getMimeType() {
+            const types = ['video/mp4;codecs=avc1,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
+            if (typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported) {
+                for (const t of types) if (MediaRecorder.isTypeSupported(t)) return t;
+            }
+            return '';
+        }
+
+        async function startRecording() {
+            camErr.classList.add('hidden');
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                camErr.textContent = 'Camera recording requires HTTPS and a modern browser (Safari on iPad or Chrome/Edge on desktop).';
+                camErr.classList.remove('hidden');
+                return;
+            }
+
+            try {
+                stopCamera();
+                mediaStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: true });
+                liveVid.srcObject = mediaStream;
+                camPh.classList.add('hidden');
+                playVid.classList.add('hidden');
+                playVid.pause();
+                liveVid.classList.remove('hidden');
+
+                recordedChunks = [];
+                const mime = getMimeType();
+                mediaRecorder = mime ? new MediaRecorder(mediaStream, { mimeType: mime }) : new MediaRecorder(mediaStream);
+
+                mediaRecorder.ondataavailable = e => { if (e.data && e.data.size > 0) recordedChunks.push(e.data); };
+                mediaRecorder.onstop = () => {
+                    const finalType = mediaRecorder.mimeType || mime || 'video/webm';
+                    const blob = new Blob(recordedChunks, { type: finalType });
+                    if (recordings[currentSet]?.url) URL.revokeObjectURL(recordings[currentSet].url);
+                    const url = URL.createObjectURL(blob);
+                    const ext = finalType.includes('mp4') ? 'mp4' : 'webm';
+                    recordings[currentSet] = { blob, url, ext };
+
+                    stopCamera();
+                    liveVid.classList.add('hidden');
+                    playVid.src = url;
+                    playVid.classList.remove('hidden');
+
+                    document.getElementById('rec-status-pill').textContent = '✅ Recorded & ready!';
+                    document.getElementById('rec-status-pill').className = 'px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs';
+                    document.getElementById('btn-preview-rec').disabled = false;
+                    document.getElementById('btn-replay-rec').disabled = false;
+                    document.getElementById('btn-rerecord').disabled = false;
+                    document.getElementById('btn-save-rec').disabled = false;
+                    showToast(`Set ${currentSet} recorded!`, 'success');
+                };
+
+                mediaRecorder.start(250);
+                recSec = 0;
+                recTimerEl.textContent = '00:00';
+                recBadge.classList.remove('hidden');
+                recTimer = setInterval(() => {
+                    recSec++;
+                    recTimerEl.textContent = `${String(Math.floor(recSec / 60)).padStart(2, '0')}:${String(recSec % 60).padStart(2, '0')}`;
+                }, 1000);
+
+                document.getElementById('btn-start-rec').disabled = true;
+                document.getElementById('btn-stop-rec').disabled = false;
+                document.getElementById('rec-status-pill').textContent = '🔴 Recording...';
+            } catch (err) {
+                camErr.textContent = 'Camera/Microphone permission denied or unavailable. Please tap "Allow" in your browser settings.';
+                camErr.classList.remove('hidden');
+            }
+        }
+
+        function stopRecording() {
+            if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+            clearInterval(recTimer);
+            recBadge.classList.add('hidden');
+            document.getElementById('btn-start-rec').disabled = false;
+            document.getElementById('btn-stop-rec').disabled = true;
+        }
+
+        function previewRecording() {
+            if (!recordings[currentSet]) return;
+            liveVid.classList.add('hidden');
+            playVid.classList.remove('hidden');
+            playVid.play().catch(() => {});
+        }
+
+        function replayRecording() {
+            if (!recordings[currentSet]) return;
+            playVid.currentTime = 0;
+            playVid.play().catch(() => {});
+        }
+
+        function recordAgain() {
+            startRecording();
+        }
+
+        function downloadSetVideo(setNum) {
+            const rec = recordings[setNum];
+            if (!rec) { showToast(`No video recorded for Set ${setNum} yet!`, 'error'); return; }
+            const safeName = studentName.replace(/[^a-zA-Z0-9]/g, '_') || 'Student';
+            const unitLabel = setNum === 1 ? 'Unit3_Set1' : 'Unit4_Set2';
+            const filename = `${safeName}_${unitLabel}.${rec.ext}`;
+
+            const a = document.createElement('a');
+            a.href = rec.url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => document.body.removeChild(a), 300);
+            showToast(`Downloading ${filename}`, 'success');
+        }
+
+        /* ---------------- FINAL SCORE & REPORT ---------------- */
+        function proceedFromSet() {
+            stopCamera();
+            if (currentSet === 1) {
+                loadSet(2);
+            } else {
+                showFinalScore();
+            }
+        }
+
+        function getFeedback(score) {
+            if (score >= 95) return 'Excellent! Great speaking! 🌟';
+            if (score >= 85) return 'Very Good! Keep practicing! 👍';
+            if (score >= 75) return 'Good effort! Keep learning! 😊';
+            return 'Keep practicing. You can do it! 💪';
+        }
+
+        function showFinalScore() {
+            const s1 = 70 + scores[1].volume + scores[1].accuracy + scores[1].fluency;
+            const s2 = 70 + scores[2].volume + scores[2].accuracy + scores[2].fluency;
+            const avg = Math.round((s1 + s2) / 2);
+
+            document.getElementById('final-name').textContent = studentName;
+            document.getElementById('final-class').textContent = classNumber;
+            document.getElementById('final-avg').textContent = avg;
+            document.getElementById('final-feedback').textContent = getFeedback(avg);
+
+            document.getElementById('summary-set1').innerHTML = `
+                <h4 class="font-display text-lg text-emerald-900">Unit 3 – Set 1: ${s1} / 100</h4>
+                <p class="text-sm">Base Score: 70</p>
+                <p class="text-sm">Volume: +${scores[1].volume} | Accuracy: +${scores[1].accuracy} | Fluency: +${scores[1].fluency}</p>
+            `;
+            document.getElementById('summary-set2').innerHTML = `
+                <h4 class="font-display text-lg text-sky-900">Unit 4 – Set 2: ${s2} / 100</h4>
+                <p class="text-sm">Base Score: 70</p>
+                <p class="text-sm">Volume: +${scores[2].volume} | Accuracy: +${scores[2].accuracy} | Fluency: +${scores[2].fluency}</p>
+            `;
+
+            setView('view-score');
+            updateProgress();
+        }
+
+        function downloadScoreReport() {
+            const s1 = 70 + scores[1].volume + scores[1].accuracy + scores[1].fluency;
+            const s2 = 70 + scores[2].volume + scores[2].accuracy + scores[2].fluency;
+            const avg = Math.round((s1 + s2) / 2);
+            const safeName = studentName.replace(/[^a-zA-Z0-9]/g, '_') || 'Student';
+
+            const report = [
+                'FOOD ADVENTURES: SPEAKING EXAM SCORE REPORT',
+                '==========================================',
+                `Student Name : ${studentName}`,
+                `Class Number : ${classNumber}`,
+                '',
+                '--- UNIT 3 – SET 1 (Answer the AI) ---',
+                `Base Score   : 70`,
+                `Volume       : +${scores[1].volume} / 10`,
+                `Accuracy     : +${scores[1].accuracy} / 10`,
+                `Fluency      : +${scores[1].fluency} / 10`,
+                `Set 1 Total  : ${s1} / 100`,
+                '',
+                '--- UNIT 4 – SET 2 (Ask the AI) ---',
+                `Base Score   : 70`,
+                `Volume       : +${scores[2].volume} / 10`,
+                `Accuracy     : +${scores[2].accuracy} / 10`,
+                `Fluency      : +${scores[2].fluency} / 10`,
+                `Set 2 Total  : ${s2} / 100`,
+                '',
+                '==========================================',
+                `OVERALL AVERAGE SCORE : ${avg} / 100`,
+                `FEEDBACK              : ${getFeedback(avg)}`,
+                '=========================================='
+            ].join('\n');
+
+            const blob = new Blob([report], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${safeName}_Score_Report.txt`;
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 300);
+            showToast('Score report downloaded!', 'success');
+        }
+
+        function resetActivity() {
+            stopCamera();
+            recordings = { 1: null, 2: null };
+            scores = {
+                1: { volume: 0, accuracy: 0, fluency: 0 },
+                2: { volume: 0, accuracy: 0, fluency: 0 }
+            };
+            document.getElementById('input-name').value = '';
+            document.getElementById('input-class').value = '';
+            document.getElementById('progress-bar').classList.add('hidden');
+            setView('view-start');
+            showToast('Ready for the next student!');
+        }
+    </script>
+</body>
+</html>
